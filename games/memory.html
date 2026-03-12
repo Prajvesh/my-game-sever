@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Memory Match Game</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#222;
+color:white;
+}
+
+#board{
+display:grid;
+grid-template-columns:repeat(4,80px);
+gap:10px;
+justify-content:center;
+margin-top:30px;
+}
+
+button{
+width:80px;
+height:80px;
+font-size:30px;
+cursor:pointer;
+border:none;
+border-radius:10px;
+background:#444;
+color:white;
+}
+
+button.matched{
+background:#2ecc71;
+cursor:default;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Fruit & Vegetable Memory Game</h1>
+
+<div id="board"></div>
+
+<script>
+
+let fruits = ["🍎","🍌","🍇","🥕","🍅","🥦","🍍","🍓"]
+
+// create pairs automatically
+let items = [...fruits, ...fruits]
+
+items.sort(()=>Math.random()-0.5)
+
+let firstCard=null
+let secondCard=null
+let lock=false
+let matches=0
+
+items.forEach((item)=>{
+
+let btn=document.createElement("button")
+btn.innerHTML="?"
+
+btn.onclick=function(){
+
+if(lock || btn.classList.contains("matched") || btn===firstCard) return
+
+btn.innerHTML=item
+
+if(!firstCard){
+firstCard=btn
+}
+
+else{
+secondCard=btn
+lock=true
+
+if(firstCard.innerHTML===secondCard.innerHTML){
+
+firstCard.classList.add("matched")
+secondCard.classList.add("matched")
+
+matches++
+
+resetTurn()
+
+if(matches===fruits.length){
+setTimeout(()=>alert("You Won!"),300)
+}
+
+}
+
+else{
+
+setTimeout(()=>{
+firstCard.innerHTML="?"
+secondCard.innerHTML="?"
+resetTurn()
+},800)
+
+}
+
+}
+
+}
+
+document.getElementById("board").appendChild(btn)
+
+})
+
+function resetTurn(){
+firstCard=null
+secondCard=null
+lock=false
+}
+
+</script>
+
+</body>
+</html>

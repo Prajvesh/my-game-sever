@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Dice Roll</h1>
+
+<button onclick="roll()">Roll Dice</button>
+
+<h2 id="result"></h2>
+
+<script>
+
+function roll(){
+
+let num=Math.floor(Math.random()*6)+1
+
+document.getElementById("result").innerHTML="Dice: "+num
+
+}
+
+</script>
+
+</body>
+</html>

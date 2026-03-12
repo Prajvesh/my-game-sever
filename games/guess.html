@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Guess Number Game</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#222;
+color:white;
+}
+
+input,button{
+padding:10px;
+font-size:16px;
+margin:10px;
+}
+
+#result{
+font-size:20px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Guess the Number (1-100)</h1>
+
+<p id="turn">Player Turn</p>
+
+<input id="num" type="number" min="1" max="100">
+<button onclick="playerGuess()">Guess</button>
+
+<p id="result"></p>
+
+<button onclick="restart()">Restart Game</button>
+
+<script>
+
+let number=Math.floor(Math.random()*100)+1
+let playerTurn=true
+
+function playerGuess(){
+
+let guess=parseInt(document.getElementById("num").value)
+
+if(!guess || guess<1 || guess>100){
+document.getElementById("result").innerHTML="Enter number 1-100"
+return
+}
+
+checkGuess(guess,"Player")
+
+if(playerTurn){
+playerTurn=false
+setTimeout(computerGuess,800)
+}
+
+}
+
+function computerGuess(){
+
+let guess=Math.floor(Math.random()*100)+1
+
+checkGuess(guess,"Computer")
+
+playerTurn=true
+document.getElementById("turn").innerHTML="Player Turn"
+
+}
+
+function checkGuess(guess,who){
+
+if(guess===number){
+
+document.getElementById("result").innerHTML=
+who+" guessed "+guess+" → Correct! "+who+" wins!"
+
+}
+
+else if(guess>number){
+
+document.getElementById("result").innerHTML=
+who+" guessed "+guess+" → Too High"
+
+}
+
+else{
+
+document.getElementById("result").innerHTML=
+who+" guessed "+guess+" → Too Low"
+
+}
+
+}
+
+function restart(){
+
+number=Math.floor(Math.random()*100)+1
+document.getElementById("result").innerHTML=""
+document.getElementById("num").value=""
+playerTurn=true
+document.getElementById("turn").innerHTML="Player Turn"
+
+}
+
+</script>
+
+</body>
+</html>

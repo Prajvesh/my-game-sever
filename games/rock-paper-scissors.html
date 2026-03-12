@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rock Paper Scissors</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#111;
+color:white;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+font-size:18px;
+cursor:pointer;
+border:none;
+border-radius:8px;
+}
+
+.choice{
+background:#444;
+color:white;
+}
+
+.mode{
+background:#3498db;
+color:white;
+}
+
+#result{
+margin-top:20px;
+font-size:24px;
+}
+
+.score{
+font-size:20px;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Rock Paper Scissors</h1>
+
+<h2>Select Mode</h2>
+
+<button class="mode" onclick="setMode('computer')">Player vs Computer</button>
+<button class="mode" onclick="setMode('player')">Player vs Player</button>
+
+<div id="game" style="display:none">
+
+<h2>Choose</h2>
+
+<button class="choice" onclick="play('rock')">Rock</button>
+<button class="choice" onclick="play('paper')">Paper</button>
+<button class="choice" onclick="play('scissors')">Scissors</button>
+
+<h3 id="turn"></h3>
+
+<h2 id="playerChoice"></h2>
+<h2 id="computerChoice"></h2>
+
+<div id="result"></div>
+
+<div class="score">
+Player 1: <span id="p1">0</span> |
+Player 2 / Computer: <span id="p2">0</span>
+</div>
+
+</div>
+
+<script>
+
+let mode=""
+let player1=""
+let p1score=0
+let p2score=0
+
+function setMode(m){
+
+mode=m
+document.getElementById("game").style.display="block"
+
+if(mode=="player"){
+document.getElementById("turn").innerHTML="Player 1 Turn"
+}
+
+}
+
+function play(choice){
+
+if(mode=="computer"){
+
+const choices=["rock","paper","scissors"]
+let computer=choices[Math.floor(Math.random()*3)]
+
+showResult(choice,computer)
+
+}
+
+else{
+
+if(player1==""){
+player1=choice
+document.getElementById("turn").innerHTML="Player 2 Turn"
+}
+
+else{
+showResult(player1,choice)
+player1=""
+document.getElementById("turn").innerHTML="Player 1 Turn"
+}
+
+}
+
+}
+
+function showResult(p1,p2){
+
+document.getElementById("playerChoice").innerHTML="Player 1: "+p1
+document.getElementById("computerChoice").innerHTML="Player 2: "+p2
+
+let result=""
+
+if(p1===p2){
+result="Draw"
+}
+
+else if(
+(p1==="rock" && p2==="scissors") ||
+(p1==="paper" && p2==="rock") ||
+(p1==="scissors" && p2==="paper")
+){
+result="Player 1 Wins"
+p1score++
+}
+
+else{
+result="Player 2 Wins"
+p2score++
+}
+
+document.getElementById("result").innerHTML=result
+document.getElementById("p1").innerHTML=p1score
+document.getElementById("p2").innerHTML=p2score
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Click Speed Game</h1>
+
+<button onclick="clickGame()">CLICK</button>
+
+<p>Score: <span id="score">0</span></p>
+
+<script>
+
+let score=0
+
+function clickGame(){
+score++
+document.getElementById("score").innerText=score
+}
+
+</script>
+
+</body>
+</html>

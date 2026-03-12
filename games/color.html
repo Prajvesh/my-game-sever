@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Color Match Game</title>
+
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+background:#222;
+color:white;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:100px;
+margin-top:40px;
+}
+
+.column{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.circle{
+width:60px;
+height:60px;
+border-radius:50%;
+cursor:pointer;
+border:3px solid white;
+}
+
+.matched{
+opacity:0.4;
+pointer-events:none;
+border:3px solid lime;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Match the Colors</h1>
+<p>Click one color from left and match it with the same color on the right.</p>
+
+<div class="container">
+
+<div class="column" id="left"></div>
+<div class="column" id="right"></div>
+
+</div>
+
+<p id="result"></p>
+
+<script>
+
+let colors=["red","blue","green","yellow","purple","orange"]
+
+let shuffled=[...colors].sort(()=>Math.random()-0.5)
+
+let first=null
+let second=null
+
+let matches=0
+
+function createCircle(color,side){
+
+let div=document.createElement("div")
+div.className="circle"
+div.style.background=color
+div.dataset.color=color
+div.dataset.side=side
+
+div.onclick=function(){
+
+if(div.classList.contains("matched")) return
+
+if(!first){
+first=div
+div.style.border="3px solid yellow"
+}
+
+else if(!second && div.dataset.side!==first.dataset.side){
+
+second=div
+
+checkMatch()
+}
+
+}
+
+return div
+}
+
+function checkMatch(){
+
+if(first.dataset.color===second.dataset.color){
+
+first.classList.add("matched")
+second.classList.add("matched")
+
+matches++
+
+document.getElementById("result").innerHTML="Correct match!"
+
+if(matches===colors.length){
+document.getElementById("result").innerHTML="You matched all colors!"
+}
+
+}
+
+else{
+
+document.getElementById("result").innerHTML="Wrong match"
+
+}
+
+setTimeout(resetTurn,600)
+
+}
+
+function resetTurn(){
+
+first.style.border="3px solid white"
+
+first=null
+second=null
+
+}
+
+colors.forEach(c=>{
+document.getElementById("left").appendChild(createCircle(c,"left"))
+})
+
+shuffled.forEach(c=>{
+document.getElementById("right").appendChild(createCircle(c,"right"))
+})
+
+</script>
+
+</body>
+</html>

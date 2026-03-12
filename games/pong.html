@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<canvas id="pong" width="400" height="300"></canvas>
+
+<script>
+
+let c=document.getElementById("pong")
+let ctx=c.getContext("2d")
+
+let x=200,y=150,dx=3,dy=3
+
+function draw(){
+
+ctx.clearRect(0,0,400,300)
+
+ctx.beginPath()
+ctx.arc(x,y,10,0,Math.PI*2)
+ctx.fill()
+
+x+=dx
+y+=dy
+
+if(x<0||x>400)dx=-dx
+if(y<0||y>300)dy=-dy
+
+}
+
+setInterval(draw,20)
+
+</script>
+
+</body>
+</html>

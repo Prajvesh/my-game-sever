@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tic Tac Toe</title>
+
+<style>
+body{
+text-align:center;
+font-family:Arial;
+}
+
+.board{
+display:grid;
+grid-template-columns:repeat(3,100px);
+width:300px;
+margin:auto;
+}
+
+.cell{
+width:100px;
+height:100px;
+border:2px solid black;
+font-size:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Tic Tac Toe</h1>
+
+<div class="board">
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+<div class="cell"></div>
+</div>
+
+<script>
+
+let player="X";
+
+document.querySelectorAll(".cell").forEach(cell=>{
+cell.onclick=function(){
+
+if(cell.innerHTML==""){
+cell.innerHTML=player;
+player = player=="X" ? "O":"X";
+}
+
+}
+
+})
+
+</script>
+
+</body>
+</html>

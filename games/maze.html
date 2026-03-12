@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Maze Game</h1>
+
+<p>Use Arrow Keys</p>
+
+<div id="player" style="width:20px;height:20px;background:red;position:absolute;top:100px;left:100px"></div>
+
+<script>
+
+let p=document.getElementById("player")
+
+let x=100
+let y=100
+
+document.addEventListener("keydown",e=>{
+
+if(e.key=="ArrowUp") y-=10
+if(e.key=="ArrowDown") y+=10
+if(e.key=="ArrowLeft") x-=10
+if(e.key=="ArrowRight") x+=10
+
+p.style.left=x+"px"
+p.style.top=y+"px"
+
+})
+
+</script>
+
+</body>
+</html>
